@@ -30,43 +30,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          submodules: recursive
           fetch-depth: 0
           lfs: false
 
       - name: Install build tools
-        env:
-          DART_SASS_VERSION: ${{ env.DART_SASS_VERSION }}
-          GO_VERSION: ${{ env.GO_VERSION }}
-          HUGO_VERSION: ${{ env.HUGO_VERSION }}
-          NODE_VERSION: ${{ env.NODE_VERSION }}
         run: bash scripts/install-build-tools.sh
 
       - name: Configure Git
         run: |
           echo "Configuring Git..."
           git config --global core.quotepath false
-
-      - name: Fetch full Git history
-        run: |
-          if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-            echo "Fetching full Git history..."
-            git fetch --unshallow
-          fi
-
-      - name: Initialize Git submodules
-        run: |
-          if [[ -f .gitmodules ]]; then
-            echo "Initializing Git submodules..."
-            git submodule update --init --recursive
-          fi
-
-      - name: Install Node.js dependencies
-        run: |
-          if [[ -f package-lock.json ]]; then
-            echo "Installing Node.js dependencies..."
-            npm ci
-          fi
 
       - name: Cache restore
         id: cache-restore
