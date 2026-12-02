@@ -30,7 +30,7 @@ Runs a containerized Hugo dev server at `http://localhost:1313`. Also supports `
 
 For development outside a Dev Container or Codespace:
 
-1. Install [Hugo](https://gohugo.io/installation/) (this site pins 0.165.0 in CI) and Dart Sass, and ensure both are on your PATH.
+1. Install [Hugo](https://gohugo.io/installation/) (this site pins 0.171.0 in CI; run `scripts/install-build-tools.sh` in Codespaces or use the Dev Container) and Dart Sass, and ensure both are on your PATH.
 2. From the project directory, start the development server:
 
     ```bash
@@ -44,13 +44,13 @@ For development outside a Dev Container or Codespace:
 
 The site pulls in the [hugo-profile](https://github.com/gurusabarish/hugo-profile) theme as a [Hugo Module](https://gohugo.io/hugo-modules/), declared under `module.imports` in [hugo.yml](hugo.yml) and pinned via [go.mod](go.mod)/[go.sum](go.sum). There is no `themes/` folder or git submodule. Hugo resolves and caches the module automatically at build time.
 
-To bump to a newer theme commit/release:
+To bump to a newer theme commit/release (use the same Hugo version as CI, not the container helper image):
 
 ```bash
-./scripts/invoke-hugo-site.sh build --runtime docker # or podman
-# then, to update the pin:
-podman run --rm -v "$PWD:/src:Z" -w /src docker.io/hugomods/hugo:0.165.0 hugo mod get -u github.com/gurusabarish/hugo-profile
+hugo mod get -u github.com/gurusabarish/hugo-profile
 ```
+
+`scripts/invoke-hugo-site.sh` still uses `docker.io/hugomods/hugo:0.165.0` for build/serve/preview. That image has not been published for Hugo 0.166.0 and newer; CI and `install-build-tools.sh` install 0.171.0 from GitHub releases instead.
 
 ## Custom assets
 
