@@ -56,7 +56,7 @@ Source of truth for which GitHub repos may appear on [markheydon.me.uk](https://
 - status: showcase
 - visibility: public
 - project: content/projects/freeagent-dotnet.md
-- blog: has-post (content/blog/freeagent-dotnet-client.md)
+- blog: none
 - image: ok (`static/images/projects/freeagent-dotnet.png`; real capture of GitHub README; library has no product UI)
 
 ### markheydon/monolog-wp-cli
@@ -103,7 +103,7 @@ Source of truth for which GitHub repos may appear on [markheydon.me.uk](https://
 
 - status: showcase
 - visibility: public
-- project: (missing — gap)
+- project: content/projects/unmessy-clean-example.md
 - blog: has-post (content/blog/unmessy-clean-architecture.md)
 - image: ok (`static/images/projects/unmessy-clean-example.png`; real capture of GitHub README; blog reuses same path)
 
@@ -111,7 +111,7 @@ Source of truth for which GitHub repos may appear on [markheydon.me.uk](https://
 
 - status: showcase
 - visibility: public
-- project: (missing — gap)
+- project: content/projects/turpinverse.md
 - blog: has-post (content/blog/turpinverse.md)
 - image: ok (`static/images/projects/turpinverse.png`; real capture of <https://turpinverse.uk/>; blog reuses same path)
 

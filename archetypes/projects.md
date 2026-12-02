@@ -5,5 +5,8 @@ weight: 10
 # Tags: only the allowed list in identity.md
 tags: []
 summary: ""
-cover: ""
+description: ""
+image: ""
+badges: []
+links: []
 ---

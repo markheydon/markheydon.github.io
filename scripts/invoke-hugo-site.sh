@@ -65,7 +65,7 @@ done
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 PUBLIC_PATH="$REPO_ROOT/public"
-HUGO_IMAGE="docker.io/hugomods/hugo:latest"
+HUGO_IMAGE="docker.io/hugomods/hugo:0.165.0"
 NGINX_IMAGE="docker.io/library/nginx:alpine"
 
 resolve_runtime() {

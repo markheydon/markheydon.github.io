@@ -1,10 +1,10 @@
 {
   "name": "Hugo Development - markheydon.github.io",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/docker-in-docker:4": {}
+    "ghcr.io/markheydon/devcontainer-features/dev-agent-tools:1": {},
+    "ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {}
   },
   "remoteEnv": {
     "TZ": "Europe/London"
@@ -17,10 +17,7 @@
         "eliostruyf.vscode-front-matter",
         "davidanson.vscode-markdownlint",
         "streetsidesoftware.code-spell-checker"
-      ],
-      "settings": {
-        "terminal.integrated.defaultProfile.linux": "bash"
-      }
+      ]
     }
   },
   "forwardPorts": [

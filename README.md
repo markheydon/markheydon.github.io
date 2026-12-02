@@ -6,7 +6,7 @@ My About Me Profile pages stuff.
 
 ### Dev Container / GitHub Codespaces
 
-Open the repo in a Dev Container or Codespace. The same pinned Hugo, Dart Sass, and Go versions used in [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml) are installed on create via [`scripts/install-build-tools.sh`](scripts/install-build-tools.sh).
+Open the repo in a Dev Container or Codespace. On create, [`scripts/install-build-tools.sh`](scripts/install-build-tools.sh) installs the same pinned Hugo, Dart Sass, and Go versions as [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml) (see the workflow `env` block and the script defaults).
 
 From the project root:
 
@@ -30,7 +30,7 @@ Runs a containerized Hugo dev server at `http://localhost:1313`. Also supports `
 
 For development outside a Dev Container or Codespace:
 
-1. Install [Hugo Extended](https://gohugo.io/installation/) and ensure it is on your PATH.
+1. Install [Hugo](https://gohugo.io/installation/) (this site pins 0.165.0 in CI) and Dart Sass, and ensure both are on your PATH.
 2. From the project directory, start the development server:
 
     ```bash
@@ -42,14 +42,14 @@ For development outside a Dev Container or Codespace:
 
 ## Theme
 
-The site pulls in the [hugo-profile](https://github.com/gurusabarish/hugo-profile) theme as a [Hugo Module](https://gohugo.io/hugo-modules/), declared under `module.imports` in [hugo.yml](hugo.yml) and pinned via [go.mod](go.mod)/[go.sum](go.sum) — there's no `themes/` folder or git submodule. Hugo resolves and caches the module automatically at build time.
+The site pulls in the [hugo-profile](https://github.com/gurusabarish/hugo-profile) theme as a [Hugo Module](https://gohugo.io/hugo-modules/), declared under `module.imports` in [hugo.yml](hugo.yml) and pinned via [go.mod](go.mod)/[go.sum](go.sum). There is no `themes/` folder or git submodule. Hugo resolves and caches the module automatically at build time.
 
 To bump to a newer theme commit/release:
 
 ```bash
 ./scripts/invoke-hugo-site.sh build --runtime docker # or podman
 # then, to update the pin:
-podman run --rm -v "$PWD:/src:Z" -w /src docker.io/hugomods/hugo:latest hugo mod get -u github.com/gurusabarish/hugo-profile
+podman run --rm -v "$PWD:/src:Z" -w /src docker.io/hugomods/hugo:0.165.0 hugo mod get -u github.com/gurusabarish/hugo-profile
 ```
 
 ## Custom assets
